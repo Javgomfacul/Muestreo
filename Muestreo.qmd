@@ -1,0 +1,84 @@
+---
+title: "Muestreo"
+---
+
+# 1. Ideas básicas sobre estimación en muestreo probabilístico
+
+El objetivo es inferir características de una **Población Finita** $U = \{1, \dots, k, \dots, N\}$ mediante la observación de un subconjunto llamado **muestra** ($s$).
+
+-   **Enfoque basado en el diseño (Design-based):** A diferencia de la estadística clásica (basada en modelos), aquí la aleatoriedad no proviene de los datos ($y_k$ son valores fijos), sino del mecanismo de selección de la muestra.
+-   **Requisito fundamental:** Para que el muestreo sea probabilístico, todo elemento $k \in U$ debe tener una probabilidad conocida y no nula de ser seleccionado.
+
+# 2. Diseño muestral ($p(\cdot)$)
+
+El diseño muestral es la función de probabilidad definida sobre el conjunto de todas las muestras posibles $\mathcal{S}$.
+
+$$p(s) = P(S=s) \quad \text{tal que} \quad \sum_{s \in \mathcal{S}} p(s) = 1$$
+
+Esto define el mecanismo aleatorio mediante el cual se selecciona la muestra.
+
+# 3. Probabilidades de inclusión
+
+Son las probabilidades marginales derivadas del diseño. Son cruciales para la construcción de estimadores insesgados.
+
+-   **De primer orden ($\pi_k$):** Probabilidad de que el elemento $k$ pertenezca a la muestra.
+
+$$\pi_k = P(k \in s) = \sum_{s \ni k} p(s)$$
+
+-   **De segundo orden ($\pi_{kl}$):** Probabilidad de que los elementos $k$ y $l$ y pertenezcan a la muestra simultáneamente.
+
+$$\pi_{kl} = P(k \in s \land l \in s) = \sum_{s \ni \{k,l\}} p(s)$$
+
+
+*(Nota: $\pi_{kk} = \pi_k$ y  $\pi_{kl} = \pi_{lk}$ )*.
+
+# 4. Noción de estadístico e Indicadores de pertenencia
+
+-   **Indicador de pertenencia ():** Es una variable aleatoria de Bernoulli que vale 1 si el elemento está en la muestra y 0 si no.
+
+*Propiedades clave:* y . . \* **Estadístico:** Cualquier función de los valores de la muestra y de los indicadores de pertenencia que no depende de parámetros desconocidos.
+
+# 5. Estimadores y sus propiedades básicas
+
+Un estimador es un estadístico utilizado para aproximar un parámetro poblacional (como el Total ).
+
+-   **Insesgadez:** . El valor esperado del estimador sobre todas las muestras posibles coincide con el parámetro.
+-   **Precisión (Varianza mínima):** Entre dos estimadores insesgados, se prefiere el de menor varianza.
+-   **Error Cuadrático Medio (ECM):** .
+-   **Consistencia:** Al aumentar el tamaño de muestra hacia , el estimador converge en probabilidad al parámetro.
+
+# 6. El Estimador de Horvitz-Thompson ( o -estimador)
+
+Es el estimador lineal insesgado más importante en muestreo sin reemplazamiento con probabilidades desiguales.
+
+**Definición:** Para estimar el total poblacional , el estimador HT expande el valor de cada unidad observada por el inverso de su probabilidad de inclusión (factor de elevación).
+
+**Propiedades:**
+
+1.  **Insesgadez:** Es insesgado para cualquier diseño donde . *Demostración rápida:* .
+
+2.  **Varianza:**
+
+3.  **Estimador de la varianza (Fórmula de Yates-Grundy):** Para diseños de tamaño fijo, se prefiere esta forma porque garantiza (bajo ciertas condiciones) que la estimación de la varianza sea no negativa:
+
+# 7. Muestreo con Reemplazamiento (MCR)
+
+En este esquema, una unidad puede ser seleccionada más de una vez.
+
+-   Las son más complejas de calcular ().
+-   El estimador clásico aquí no es el HT, sino el **Estimador de Hansen-Hurwitz**, que utiliza las probabilidades de selección en cada extracción () en lugar de las de inclusión global.
+-   La varianza en MCR suele ser mayor que en muestreo sin reemplazamiento (debido a la menor información al repetir unidades).
+
+# 8. Efecto de diseño (Deff)
+
+Es una medida de la eficiencia de un diseño muestral complejo () comparado con el Muestreo Aleatorio Simple (MAS) con el mismo tamaño de muestra.
+
+-   **Deff \> 1:** El diseño es menos eficiente que el MAS (típico en muestreo por conglomerados debido a la correlación intraclase).
+-   **Deff \< 1:** El diseño es más eficiente que el MAS (típico en muestreo estratificado óptimo).
+
+# 9. Intervalos de confianza
+
+Dado que los estimadores lineales como el HT siguen asintóticamente una distribución normal (Teorema Central del Límite para poblaciones finitas), podemos construir intervalos:
+
+*Nota:* Para muestras pequeñas o distribuciones muy asimétricas, esta aproximación normal puede no ser adecuada.
+
